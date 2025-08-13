@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ToDo App</title>
+</head>
+<body>
+    <h1>ToDo List</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="title" placeholder="Title" required><br>
+        <textarea name="description" placeholder="Description"></textarea><br>
+        <input type="date" name="due_date" required>
+        <input type="time" name="due_time" required><br>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for todo in todos %}
+            <li>
+                <strong>{{ todo.title }}</strong> - {{ todo.due_date }} {{ todo.due_time }}
+                {% if todo.done %}
+                    ✅ Done
+                {% else %}
+                    <a href="/done/{{ todo.id }}">Mark Done</a>
+                {% endif %}
+                <p>{{ todo.description }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+
